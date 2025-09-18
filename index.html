@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novels App Landing Page</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for a professional look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS for components and animations -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+        }
+
+        .hero-bg {
+            /* Using a placeholder image for the background */
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('Gemini_Generated_Image_b0j4q3b0j4q3b0j4.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: backgroundPan 20s linear infinite;
+        }
+        
+        @keyframes backgroundPan {
+            0% { background-position: center top; }
+            50% { background-position: center bottom; }
+            100% { background-position: center top; }
+        }
+
+        .btn {
+            @apply inline-block text-white font-bold text-2xl py-5 px-12 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105;
+            background: #a855f7; /* A professional purple */
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+            animation: button-pulse 1.5s infinite;
+            padding: 13px 13px 13px 13px ;
+            border-radius: 12px;
+        }
+
+        .btn:hover {
+            background: #9333ea;
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.6);
+        }
+
+        @keyframes button-pulse {
+            0%, 100% {
+                box-shadow: 0 0 10px 2px rgba(168, 85, 247, 0.7), 0 0 20px 5px rgba(168, 85, 247, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 15px 5px rgba(168, 85, 247, 0.9), 0 0 25px 8px rgba(168, 85, 247, 0.6);
+            }
+        }
+
+        .feature-item {
+            @apply bg-gray-700 bg-opacity-70 p-6 rounded-xl shadow-xl transition-transform duration-300 hover:scale-105 hover:bg-gray-600 hover:bg-opacity-80;
+        }
+
+        .logo-container {
+            position: absolute;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        /* Modal styling */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .modal-content {
+            background: #1f2937;
+            padding: 2rem;
+            border-radius: 1rem;
+            position: relative;
+            max-width: 90%;
+            width: 800px;
+            max-height: 90%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .locker-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen flex flex-col items-center p-4">
+
+    <!-- Hero Section -->
+    <header class="w-full max-w-full text-center py-12 md:py-24 hero-bg">
+        <div class="logo-container">
+            <!-- Simple SVG book icon -->
+            <svg width="150" height="auto" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-24 md:w-36">
+                <path d="M21 4H7a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zM7 6h14v12H7V6zm0-2a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2z" fill="#a855f7"/>
+                <path d="M12 8a3 3 0 100 6 3 3 0 000-6z" fill="#fff"/>
+            </svg>
+        </div>
+        <div class="container hero-content">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-purple-400 mb-4 drop-shadow-lg animate-pulse">
+                Dive into a World of Stories!
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-200 mb-8 leading-relaxed">
+                Unlock thousands of novels and read them for free with our app.
+            </p>
+            <button id="ctaButton" class="btn">
+                Download Now
+            </button>
+            <!-- Updated: More prominent trust element with flag before text -->
+            <p class="text-gray-300 font-semibold mt-4">🇮🇩 Trusted by Indonesia</p>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="w-full max-w-4xl p-6 md:p-10 bg-gray-800 bg-opacity-70 rounded-2xl shadow-2xl my-12">
+        <h2 class="text-2xl md:text-4xl font-bold text-purple-400 mb-8 text-center drop-shadow-md">Features You'll Love</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="feature-item flex flex-col items-center text-center">
+                <i class="fa-solid fa-book-open text-5xl text-purple-400 mb-4 transform transition-transform duration-300 hover:scale-125"></i>
+                <h3 class="text-xl font-bold text-white mb-2">Vast Library</h3>
+                <p class="text-gray-300">Access thousands of novels across all genres. New titles added weekly.</p>
+            </div>
+            <div class="feature-item flex flex-col items-center text-center">
+                <i class="fa-solid fa-cloud-arrow-down text-5xl text-purple-400 mb-4 transform transition-transform duration-300 hover:scale-125"></i>
+                <h3 class="text-xl font-bold text-white mb-2">Offline Reading</h3>
+                <p class="text-gray-300">Download your favorite books to read them offline, anytime, anywhere.</p>
+            </div>
+            <div class="feature-item flex flex-col items-center text-center">
+                <i class="fa-solid fa-star text-5xl text-purple-400 mb-4 transform transition-transform duration-300 hover:scale-125"></i>
+                <h3 class="text-xl font-bold text-white mb-2">Personalized</h3>
+                <p class="text-gray-300">Get tailored recommendations based on your reading history.</p>
+            </div>
+            <div class="feature-item flex flex-col items-center text-center">
+                <i class="fa-solid fa-comments text-5xl text-purple-400 mb-4 transform transition-transform duration-300 hover:scale-125"></i>
+                <h3 class="text-xl font-bold text-white mb-2">Community</h3>
+                <p class="text-gray-300">Join a community of readers and discuss your favorite stories.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Call to Action Section -->
+    <section class="w-full max-w-2xl p-6 md:p-8 bg-gray-800 bg-opacity-70 rounded-2xl shadow-2xl text-center my-12">
+        <h3 class="text-2xl md:text-3xl font-bold text-purple-400 mb-6 drop-shadow-md">Ready to Start Reading?</h3>
+        <button id="ctaButtonFinal" class="btn">
+            Download the App Now
+        </button>
+        <!-- Updated: More prominent trust element with flag before text -->
+        <p class="text-gray-300 font-semibold mt-4">🇮🇩 Trusted by Indonesia</p>
+    </section>
+
+    <!-- Modal for Content Locker -->
+    <div id="modalOverlay" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center p-4 hidden">
+        <div class="bg-gray-900 p-8 rounded-lg shadow-lg relative w-full max-w-2xl h-3/4 flex flex-col">
+            <button id="closeButton" class="absolute top-4 right-4 text-gray-500 hover:text-white text-3xl font-bold">&times;</button>
+            <div id="lockerPlaceholder" class="w-full h-full locker-container">
+                <!-- Content Locker will be loaded here dynamically -->
+                <p class="text-gray-400 text-center mt-8">Loading content...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctaButtons = document.querySelectorAll('.btn');
+            const modalOverlay = document.getElementById('modalOverlay');
+            const closeModalButton = document.getElementById('closeButton');
+            const lockerPlaceholder = document.getElementById('lockerPlaceholder');
+            let isLockerScriptLoaded = false;
+            
+            // This function handles opening the modal and loading the locker
+            function openModal() {
+                // Show the modal
+                modalOverlay.classList.remove('hidden');
+                
+                // Load the Content Locker script only once
+                if (!isLockerScriptLoaded) {
+                    //====================================================================//
+                    // Replace the following with your content locker code for the Novels App
+                    //====================================================================//
+                    // ## Part 1: Configuration Variables ##
+                    const configScript = document.createElement('script');
+                    configScript.type = 'text/javascript';
+                    // Replace with your specific ID and Key
+                    configScript.innerHTML = 'var kaxSR_ndi_gprAXc={"it":4542841,"key":"1c5ac"};';
+                    
+                    // ## Part 2: Main JavaScript File ##
+                    const mainScript = document.createElement('script');
+                    // Replace with your main locker script URL
+                    mainScript.src = 'https://duw03nk63ml3f.cloudfront.net/8887ba8.js';
+                    
+                    // ## Part 3: Locker Trigger Function ##
+                    mainScript.onload = function() {
+                        try {
+                            // Replace this line with your trigger function name
+                            _Ew();
+                        } catch (e) {
+                            console.error("Locker trigger function failed:", e);
+                            lockerPlaceholder.innerHTML = '<p class="text-center text-red-500">An error occurred while loading the offer.</p>';
+                        }
+                    };
+                    
+                    mainScript.onerror = function() {
+                        console.error("Failed to load the main locker script.");
+                        lockerPlaceholder.innerHTML = '<p class="text-center text-red-500">Could not load the offer. Please try again later.</p>';
+                    };
+                    
+                    // Clear the placeholder text before appending the scripts
+                    lockerPlaceholder.innerHTML = '';
+                    lockerPlaceholder.appendChild(configScript);
+                    lockerPlaceholder.appendChild(mainScript);
+                    isLockerScriptLoaded = true;
+                }
+            }
+
+            // This function hides the modal
+            function closeModal() {
+                modalOverlay.classList.add('hidden');
+            }
+
+            // Add click listeners to all CTA buttons
+            ctaButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    openModal();
+                });
+            });
+
+            // Add click listener to the close button
+            closeModalButton.addEventListener('click', () => {
+                closeModal();
+            });
+
+            // Add click listener to close modal when clicking outside
+            modalOverlay.addEventListener('click', (event) => {
+                if (event.target === modalOverlay) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
